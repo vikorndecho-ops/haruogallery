@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>แอดมิน · Haruo</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--surface:#141414;--surface2:#1c1c1c;--line:#2a2a2a;--text:#f4f4f4;--muted:#9b9b9b;--accent:#ff7a1a;--accent2:#ffa05c;--bad:#e5484d;--ok:#46c97a;--r:10px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 15px/1.55 "Noto Sans Thai",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.btn,.tab,.brand{font-family:Prompt,"Noto Sans Thai",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input[type=text],input[type=password],input[type=search],input[type=number],input[type=url],select,textarea{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+header{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1280px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:600;font-size:18px}.brand b{color:var(--accent)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{background:none;border:0;padding:7px 14px;border-radius:99px;color:var(--muted);cursor:pointer}
+.tab.on{background:var(--surface2);color:var(--accent)}
+.sp{flex:1}
+.btn{background:var(--accent);color:#1a0c00;border:0;border-radius:99px;padding:8px 18px;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.sm{padding:4px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.dirty{box-shadow:0 0 0 3px rgba(255,122,26,.4)}
+main{max-width:1280px;margin:auto;padding:16px 16px 120px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
+.panel h3{margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 1 auto}.row>.grow{flex:1 1 220px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+label.f{display:block;font-size:13px;color:var(--muted)}label.f>*{margin-top:4px;color:var(--text)}
+.muted{color:var(--muted);font-size:13px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ic{position:relative;background:var(--surface);border:2px solid transparent;border-radius:var(--r);overflow:hidden;cursor:pointer}
+.ic.sel{border-color:var(--accent)}
+.ic img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--surface2)}
+.ic.off img{opacity:.35}
+.ic .ck{position:absolute;top:6px;left:6px;width:22px;height:22px;accent-color:var(--accent);cursor:pointer}
+.ic .bd{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.b{font-size:11px;padding:1px 7px;border-radius:6px;background:#000a;border:1px solid var(--line)}
+.b.n{background:#c0392b;border-color:#c0392b}.b.h{color:var(--muted)}.b.w{color:#ffd24d;border-color:#ffd24d}.b.u{color:var(--accent2);border-color:var(--accent2)}
+.ic .cp{padding:5px 8px 7px;font-size:12px;line-height:1.35;color:var(--muted);min-height:44px}
+.ic .cp b{color:var(--text);font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bulk{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#111;border-top:2px solid var(--accent);padding:10px 16px;display:none}
+.bulk.on{display:block}
+.bulk .in{max-width:1280px;margin:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);padding:0;max-width:min(560px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.dbox{padding:20px;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.dbtn{display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:-20px;background:var(--surface);padding:10px 0 0}
+.pk{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:6px;columns:2}
+.pk label{display:block;padding:2px 0;cursor:pointer;break-inside:avoid;font-size:14px}
+.pk label[hidden]{display:none}.pk input{accent-color:var(--accent)}
+.radios{display:flex;gap:14px;flex-wrap:wrap}.radios label{cursor:pointer}
+.tagchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tagchips button{background:var(--surface2);border:1px solid var(--line);border-radius:99px;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--muted)}
+.tagchips button:hover{color:var(--accent2);border-color:var(--accent2)}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;color:var(--muted);cursor:pointer}
+.drop.over{border-color:var(--accent);color:var(--text)}
+.q{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto;margin-top:10px;font-size:13px}
+.q div{display:flex;gap:8px}.q .s{margin-left:auto}.q .ok{color:var(--ok)}.q .er{color:var(--bad)}.q .sk{color:var(--muted)}
+.prog{height:8px;background:var(--surface2);border-radius:9px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:500}
+td input[type=text],td select{padding:5px 8px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--accent);border-radius:99px;padding:8px 20px;z-index:99;display:none}
+.login{max-width:360px;margin:12vh auto;text-align:center}
+.login h1{margin-bottom:6px}.login .panel{text-align:left;margin-top:16px}
+canvas.pv{width:100%;max-width:460px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:8px}
+.demo{background:var(--accent);color:#1a0c00;text-align:center;font-size:13px;padding:3px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase();
+const rid=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return [...a].map(x=>(x%36).toString(36)).join('')+Date.now().toString(36).slice(-3)};
+const parseTags=s=>[...new Set(String(s||'').split(/[,，\n]/).map(t=>t.trim()).filter(Boolean))];
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3200)}
+
+// ================= ชั้นเชื่อมต่อ API (ของจริง / โหมดทดลอง) =================
+const real={
+  async req(path,opt={}){
+    const r=await fetch(path,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+(localStorage.getItem('haruo_tok')||'')}});
+    if(r.status===401){logout(true);throw new Error('หมดอายุหรือยังไม่ได้ล็อกอิน')}
+    if(!r.ok){let m='เกิดข้อผิดพลาด ('+r.status+')';try{m=(await r.json()).error||m}catch{}throw new Error(m)}
+    return r;
+  },
+  async login(pw){
+    const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+    let j={};try{j=await r.json()}catch{}
+    if(!r.ok)throw new Error(j.error||'ล็อกอินไม่สำเร็จ ('+r.status+')');
+    return j.token;
+  },
+  async get(){return (await this.req('/api/admin/catalog')).json()},
+  async save(d){return (await this.req('/api/admin/catalog',{method:'PUT',body:JSON.stringify(d)})).json()},
+  async put(key,blob){await this.req('/api/admin/upload?key='+encodeURIComponent(key),{method:'PUT',headers:{'Content-Type':blob.type||'application/octet-stream'},body:blob})},
+  async file(key){return (await this.req('/api/admin/file?key='+encodeURIComponent(key))).blob()},
+  async del(id){await this.req('/api/admin/upload?id='+encodeURIComponent(id),{method:'DELETE'})},
+  url(kind,i){return `/img/${kind}/${i.id}.webp?v=${i.v||1}`},
+};
+const store=new Map(),urls=new Map();let demoCat=null;
+const demo={
+  async login(){return 'demo'},
+  async get(){return demoCat||(demoCat={settings:{siteName:'Haruo',tagline:'รวมตัวละครและภาพ commission',about:'',links:[],wmTemplate:'© {artist} · {site}',wmOpacity:.22,wmSize:.032,wmCorner:true,driveClientId:''},
+    characters:['ตัวละคร A','ตัวละคร B','ตัวละคร C'].map((n,k)=>({id:'demo'+k,name:n,note:'',coverId:'',visible:true})),images:[]})},
+  async save(d){demoCat=structuredClone(d);return{ok:true}},
+  async put(key,blob){store.set(key,blob);if(urls.has(key)){URL.revokeObjectURL(urls.get(key));urls.delete(key)}},
+  async file(key){return store.get(key)},
+  async del(id){['pub','thumb'].forEach(k=>store.delete(`${k}/${id}.webp`));store.delete(`private/${id}.jpg`)},
+  url(kind,i){const k=`${kind}/${i.id}.webp`;if(!urls.has(k)&&store.has(k))urls.set(k,URL.createObjectURL(store.get(k)));return urls.get(k)||''},
+};
+let API=real,DEMO=false;
+
+// ================= สถานะ =================
+const S={data:null,dirty:false,tab:'images',sel:new Set(),shown:60,filter:{q:'',cat:'',vis:'',char:'',flag:''},queue:[],running:false};
+const charName=id=>S.data.characters.find(c=>c.id===id)?.name||'?';
+const allTags=()=>{const m={};S.data.images.forEach(i=>i.tags.forEach(t=>m[t]=(m[t]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+function dirty(v=true){S.dirty=v;const b=$('#savebtn');if(b){b.classList.toggle('dirty',v);b.textContent=v?'บันทึก (มีการเปลี่ยนแปลง)':'บันทึกแล้ว'}}
+addEventListener('beforeunload',e=>{if(S.dirty){e.preventDefault();e.returnValue=''}});
+async function save(){
+  try{await API.save(S.data);dirty(false);toast('บันทึกแล้ว')}catch(e){toast(e.message)}
+}
+
+// ================= ลายน้ำ + ประมวลผลภาพ (ทำในเบราว์เซอร์) =================
+const wmSig=s=>[s.wmTemplate,s.wmOpacity,s.wmSize,s.wmCorner?1:0,s.siteName].join('|').slice(0,80);
+function wmText(artist){
+  const s=S.data.settings;
+  let t=s.wmTemplate.replace('{artist}',artist||'').replace('{site}',s.siteName||'');
+  return t.replace(/©\s*[·|]\s*/,'© ').replace(/\s*[·|]\s*$/,'').replace(/\s{2,}/g,' ').trim();
+}
+function drawWm(x,w,h,o){
+  const m=Math.min(w,h),fs=Math.max(10,m*o.size);
+  x.save();
+  x.font=`600 ${fs}px "Noto Sans Thai",system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  x.translate(w/2,h/2);x.rotate(-Math.PI/7);
+  const tw=x.measureText(o.text).width+fs*2.4,th=fs*4.2,diag=Math.hypot(w,h);
+  x.globalAlpha=o.opacity;x.lineWidth=Math.max(1,fs*.09);x.lineJoin='round';
+  x.strokeStyle='rgba(0,0,0,.6)';x.fillStyle='#fff';
+  let row=0;
+  for(let y=-diag/2;y<diag/2;y+=th,row++)for(let xx=-diag/2+(row%2?tw/2:0);xx<diag/2;xx+=tw){x.strokeText(o.text,xx,y);x.fillText(o.text,xx,y)}
+  x.restore();
+  if(o.corner){
+    x.save();const f=fs*1.3;
+    x.font=`600 ${f}px "Noto Sans Thai",system-ui,sans-serif`;x.textAlign='right';x.textBaseline='bottom';
+    x.globalAlpha=Math.min(.9,o.opacity*2.6);x.lineWidth=Math.max(1,f*.1);x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.65)';x.fillStyle='#fff';
+    x.strokeText(o.text,w-f*.6,h-f*.45);x.fillText(o.text,w-f*.6,h-f*.45);x.restore();
+  }
+}
+const wmOpts=artist=>{const s=S.data.settings;return{text:wmText(artist),opacity:s.wmOpacity,size:s.wmSize,corner:s.wmCorner}};
+const dims=s=>[s.width||s.naturalWidth,s.height||s.naturalHeight];
+async function loadBitmap(blob){
+  try{return await createImageBitmap(blob)}catch{
+    const u=URL.createObjectURL(blob),im=new Image();im.src=u;await im.decode();return im;
+  }
+}
+function canvasOf(src,maxEdge,wm,bg){
+  const [w,h]=dims(src),k=Math.min(1,maxEdge/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  if(bg){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height)}
+  x.drawImage(src,0,0,c.width,c.height);
+  if(wm)drawWm(x,c.width,c.height,wm);
+  return c;
+}
+const toBlob=(c,t,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('แปลงภาพไม่สำเร็จ')),t,q));
+async function makeVariants(src,artist,withPrivate){
+  try{await document.fonts.load('600 20px "Noto Sans Thai"',wmText(artist)||'ก')}catch{}
+  const wm=wmOpts(artist),out={};
+  if(withPrivate)out.priv=await toBlob(canvasOf(src,2400,null,'#fff'),'image/jpeg',.92);
+  const pc=canvasOf(src,1800,wm);out.pub=await toBlob(pc,'image/webp',.86);out.w=pc.width;out.h=pc.height;
+  out.th=await toBlob(canvasOf(src,520,wm),'image/webp',.8);
+  return out;
+}
+const isStale=i=>i.wmArtist!==i.artist||i.wmSig!==wmSig(S.data.settings);
+async function rewm(img){
+  const blob=await API.file(`private/${img.id}.jpg`);
+  if(!blob)throw new Error('ไม่พบต้นฉบับย่อของรูปนี้');
+  const bm=await loadBitmap(blob),v=await makeVariants(bm,img.artist,false);
+  await API.put(`pub/${img.id}.webp`,v.pub);await API.put(`thumb/${img.id}.webp`,v.th);
+  img.v=(img.v||1)+1;img.wmArtist=img.artist;img.wmSig=wmSig(S.data.settings);
+}
+async function rewmMany(list){
+  if(!list.length)return;
+  const box=progressBox('ทำลายน้ำใหม่');let n=0,bad=0;
+  for(const img of list){
+    try{await rewm(img)}catch(e){bad++}
+    box.set(++n/list.length,`${n}/${list.length}`);
+  }
+  box.close();dirty();await save();drawAll();
+  toast(bad?`เสร็จ มี ${bad} รูปที่ล้มเหลว`:'ทำลายน้ำใหม่เสร็จแล้ว');
+}
+function progressBox(title){
+  const d=$('#dlg');d.innerHTML=`<div class="dbox"><h3>${esc(title)}</h3><div class="prog"><i id="pg"></i></div><div class="muted" id="pt">กำลังทำงาน…</div></div>`;
+  if(!d.open)d.showModal();d.oncancel=e=>e.preventDefault();
+  return{set:(p,t)=>{$('#pg').style.width=(p*100)+'%';$('#pt').textContent=t},close:()=>{d.oncancel=null;d.close()}};
+}
+
+// ================= กล่องโต้ตอบ =================
+function openDlg(o){
+  const d=$('#dlg');
+  d.innerHTML=`<div class="dbox"><h3>${o.title}</h3><div>${o.body}</div><div class="dbtn"><button class="btn ghost" data-x>ยกเลิก</button><button class="btn ${o.danger?'danger':''}" data-ok>${o.ok||'ตกลง'}</button></div></div>`;
+  d.showModal();
+  $('[data-x]',d).onclick=()=>d.close();
+  $('[data-ok]',d).onclick=async()=>{try{if(await o.onOk(d)!==false)d.close()}catch(e){toast(e.message)}};
+  wirePickers(d);o.onOpen&&o.onOpen(d);
+}
+const pickerHtml=(sel=[])=>`<input type="search" class="pk-q" placeholder="ค้นหาตัวละคร"><div class="pk">${S.data.characters.map(c=>`<label data-n="${esc(norm(c.name))}"><input type="checkbox" value="${esc(c.id)}"${sel.includes(c.id)?' checked':''}> ${esc(c.name)}</label>`).join('')||'<i class="muted">ยังไม่มีตัวละคร (เพิ่มได้ที่แท็บ "ตัวละคร")</i>'}</div>`;
+function wirePickers(d){d.querySelectorAll('.pk-q').forEach(q=>q.oninput=()=>q.nextElementSibling.querySelectorAll('label').forEach(l=>l.hidden=!l.dataset.n.includes(norm(q.value))))}
+const readPicker=d=>[...d.querySelectorAll('.pk input:checked')].map(x=>x.value);
+const tagChips=()=>`<div class="tagchips">${allTags().slice(0,24).map(t=>`<button type="button" data-addtag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-addtag]');if(!b)return;
+  const inp=b.closest('label.f')?.querySelector('input[name=tags]');
+  if(!inp)return;const t=parseTags(inp.value);if(!t.includes(b.dataset.addtag))t.push(b.dataset.addtag);inp.value=t.join(', ');
+});
+
+// ================= หน้าล็อกอิน =================
+function logout(msg){localStorage.removeItem('haruo_tok');S.data=null;renderLogin(msg?'กรุณาล็อกอินใหม่':'')}
+function renderLogin(msg=''){
+  $('#root').innerHTML=`<div class="login"><h1 class="brand">HARU<b>O</b> · แอดมิน</h1><p class="muted">สำหรับเจ้าของเว็บเท่านั้น</p>
+  <div class="panel"><label class="f">รหัสผ่านแอดมิน<input type="password" id="pw" autofocus autocomplete="current-password"></label>
+  <p class="muted" id="lerr" style="color:var(--bad);margin-top:6px">${esc(msg)}</p>
+  <div class="row" style="margin-top:10px"><button class="btn" id="go">ล็อกอิน</button><button class="btn ghost" id="dm">ลองโหมดทดลอง</button></div>
+  <p class="muted" style="margin-top:10px">โหมดทดลองทำงานในเบราว์เซอร์นี้เท่านั้น ไม่บันทึกอะไรถาวร ไว้ลองอัปโหลด/แก้ไข/ลายน้ำก่อนใช้จริง</p></div></div>`;
+  const go=async()=>{
+    try{const t=await real.login($('#pw').value);localStorage.setItem('haruo_tok',t);API=real;DEMO=false;await boot()}
+    catch(e){$('#lerr').textContent=e.message}
+  };
+  $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};
+  $('#dm').onclick=async()=>{API=demo;DEMO=true;await boot()};
+}
+
+// ================= โครงหน้า =================
+async function boot(){
+  try{S.data=await API.get()}catch(e){if(API===real){renderLogin(e.message)}return}
+  S.data.images.forEach(i=>{i.characterIds=i.characterIds||[];i.tags=i.tags||[]});
+  S.sel.clear();S.dirty=false;
+  $('#root').innerHTML=`${DEMO?'<div class="demo">โหมดทดลอง — ข้อมูลไม่ถูกบันทึกถาวร</div>':''}<header><div class="bar"><span class="brand">HARU<b>O</b> แอดมิน</span>
+  <div class="tabs" id="tabs"></div><span class="sp"></span><a class="btn ghost sm" href="/" target="_blank" style="text-decoration:none;color:inherit">ดูหน้าเว็บ</a>
+  <button class="btn" id="savebtn">บันทึกแล้ว</button><button class="btn ghost sm" id="lo">ออก</button></div></header><main id="main"></main><div class="bulk" id="bulk"></div>`;
+  $('#savebtn').onclick=save;$('#lo').onclick=()=>{if(!S.dirty||confirm('มีการเปลี่ยนแปลงที่ยังไม่บันทึก ออกเลยไหม?'))logout()};
+  goTab(S.tab);
+}
+const TABS=[['images','รูปภาพ'],['upload','เพิ่มรูป'],['chars','ตัวละคร'],['settings','ตั้งค่า']];
+function goTab(t){
+  S.tab=t;
+  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab${k===t?' on':''}" data-tab="${k}">${l}${k==='images'?` (${S.data.images.length})`:k==='chars'?` (${S.data.characters.length})`:''}</button>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+  ({images:tabImages,upload:tabUpload,chars:tabChars,settings:tabSettings})[t]();
+  drawBulk();
+}
+const drawAll=()=>goTab(S.tab);
+
+// ================= แท็บ: รูปภาพ =================
+function filtered(){
+  const f=S.filter,q=norm(f.q.trim());
+  return S.data.images.filter(i=>{
+    if(f.cat&&i.cat!==f.cat)return false;
+    if(f.vis==='1'&&!i.visible)return false;
+    if(f.vis==='0'&&i.visible)return false;
+    if(f.char==='none'){if(i.characterIds.length)return false}
+    else if(f.char&&!i.characterIds.includes(f.char))return false;
+    if(f.flag==='stale'&&!isStale(i))return false;
+    if(f.flag==='untagged'&&i.tags.length)return false;
+    if(f.flag==='noartist'&&i.artist)return false;
+    if(q&&!norm([i.title,i.artist,i.tags.join(' '),i.characterIds.map(charName).join(' ')].join(' ')).includes(q))return false;
+    return true;
+  });
+}
+function tabImages(){
+  const f=S.filter,cs=S.data.characters;
+  $('#main').innerHTML=`<div class="panel"><div class="row">
+  <input type="search" class="grow" id="fq" placeholder="ค้นหาแท็ก ศิลปิน ชื่อตัวละคร…" value="${esc(f.q)}">
+  <select id="fcat" style="width:auto"><option value="">ทุกหมวด</option><option value="normal"${f.cat==='normal'?' selected':''}>ปกติ</option><option value="nsfw"${f.cat==='nsfw'?' selected':''}>NSFW</option></select>
+  <select id="fvis" style="width:auto"><option value="">แสดง+ซ่อน</option><option value="1"${f.vis==='1'?' selected':''}>แสดงอยู่</option><option value="0"${f.vis==='0'?' selected':''}>ซ่อนอยู่</option></select>
+  <select id="fchar" style="width:auto;max-width:200px"><option value="">ทุกตัวละคร</option><option value="none"${f.char==='none'?' selected':''}>ยังไม่ผูกตัวละคร</option>${cs.map(c=>`<option value="${esc(c.id)}"${f.char===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  <select id="fflag" style="width:auto"><option value="">ทั้งหมด</option><option value="untagged"${f.flag==='untagged'?' selected':''}>ยังไม่ติดแท็ก</option><option value="noartist"${f.flag==='noartist'?' selected':''}>ยังไม่ใส่ศิลปิน</option><option value="stale"${f.flag==='stale'?' selected':''}>ลายน้ำเก่า</option></select>
+  </div><div class="row" style="margin-top:10px"><span class="muted" id="fcount"></span><span class="sp"></span>
+  <button class="btn ghost sm" id="selall">เลือกทั้งหมดที่กรอง</button><button class="btn ghost sm" id="selnone">ไม่เลือก</button></div></div><div class="igrid" id="ig"></div><div class="row" style="justify-content:center;margin-top:16px" id="more"></div>`;
+  $('#fq').oninput=e=>{f.q=e.target.value;S.shown=60;drawGrid()};
+  [['fcat','cat'],['fvis','vis'],['fchar','char'],['fflag','flag']].forEach(([id,k])=>$('#'+id).onchange=e=>{f[k]=e.target.value;S.shown=60;drawGrid()});
+  $('#selall').onclick=()=>{filtered().forEach(i=>S.sel.add(i.id));drawGrid();drawBulk()};
+  $('#selnone').onclick=()=>{S.sel.clear();drawGrid();drawBulk()};
+  drawGrid();
+}
+function drawGrid(){
+  const l=filtered(),vis=l.slice(0,S.shown);
+  $('#fcount').textContent=`${l.length} รูป${S.sel.size?` · เลือกอยู่ ${S.sel.size}`:''}`;
+  $('#ig').innerHTML=vis.map(i=>`<div class="ic${S.sel.has(i.id)?' sel':''}${i.visible?'':' off'}" data-id="${esc(i.id)}">
+  <input type="checkbox" class="ck" ${S.sel.has(i.id)?'checked':''} aria-label="เลือก">
+  <img loading="lazy" src="${esc(API.url('thumb',i))}" alt="">
+  <div class="bd">${i.visible?'':'<span class="b h">ซ่อน</span>'}${i.cat==='nsfw'?'<span class="b n">18+</span>':''}${isStale(i)?'<span class="b w">ลายน้ำเก่า</span>':''}${i.tags.length?'':'<span class="b u">ไม่มีแท็ก</span>'}</div>
+  <div class="cp"><b>${esc(i.tags.join(', ')||'(ยังไม่ติดแท็ก)')}</b>${esc(i.artist||'ไม่ระบุศิลปิน')} · ${esc(i.characterIds.map(charName).join(', ')||'ไม่ผูกตัวละคร')}</div></div>`).join('')||'<p class="muted">ไม่มีรูปที่ตรงกับตัวกรอง — เพิ่มรูปได้ที่แท็บ "เพิ่มรูป"</p>';
+  $('#more').innerHTML=l.length>vis.length?`<button class="btn ghost" id="mb">แสดงเพิ่ม (${l.length-vis.length})</button>`:'';
+  if($('#mb'))$('#mb').onclick=()=>{S.shown+=60;drawGrid()};
+}
+document.addEventListener('click',e=>{
+  const ic=e.target.closest('.ic');if(!ic||S.tab!=='images')return;
+  const id=ic.dataset.id;
+  if(e.target.classList.contains('ck')){
+    if(e.target.checked)S.sel.add(id);else S.sel.delete(id);
+    ic.classList.toggle('sel',e.target.checked);$('#fcount').textContent=`${filtered().length} รูป${S.sel.size?` · เลือกอยู่ ${S.sel.size}`:''}`;drawBulk();return;
+  }
+  editOne(id);
+});
+
+// ---- แก้ไขรูปเดียว ----
+function editOne(id){
+  const i=S.data.images.find(x=>x.id===id);if(!i)return;
+  openDlg({title:'แก้ไขรูป',ok:'ตกลง',body:`<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><img src="${esc(API.url('pub',i))}" style="width:130px;border-radius:8px;flex:none" alt="">
+  <div class="grid2" style="flex:1;grid-template-columns:1fr">
+  <label class="f">ชื่อ/คำอธิบายสั้น (ไม่บังคับ)<input type="text" name="title" value="${esc(i.title)}"></label>
+  <div class="radios"><label><input type="radio" name="cat" value="normal" ${i.cat==='normal'?'checked':''}> ปกติ</label><label><input type="radio" name="cat" value="nsfw" ${i.cat==='nsfw'?'checked':''}> NSFW 18+</label>
+  <label><input type="checkbox" name="vis" ${i.visible?'checked':''}> แสดงบนเว็บ</label></div></div></div>
+  <label class="f" style="margin-top:10px">แท็กแนวชุด (คั่นด้วยจุลภาค)<input type="text" name="tags" value="${esc(i.tags.join(', '))}">${tagChips()}</label>
+  <div class="grid2" style="margin-top:10px"><label class="f">ศิลปิน<input type="text" name="artist" value="${esc(i.artist)}"></label><label class="f">ลิงก์ศิลปิน (https://…)<input type="url" name="aurl" value="${esc(i.artistUrl)}"></label></div>
+  <label class="f" style="margin-top:10px">ตัวละคร (ผูกได้หลายตัว เช่น งานคู่)${pickerHtml(i.characterIds)}</label>
+  <div style="margin-top:10px"><button class="btn danger sm" type="button" id="delone">ลบรูปนี้ถาวร</button></div>`,
+  onOpen:d=>{$('#delone',d).onclick=()=>{d.close();delImages([id])}},
+  onOk:async d=>{
+    const g=n=>$(`[name=${n}]`,d);
+    i.title=g('title').value.trim();i.cat=d.querySelector('[name=cat]:checked').value;i.visible=g('vis').checked;
+    i.tags=parseTags(g('tags').value);i.artist=g('artist').value.trim();
+    const u=g('aurl').value.trim();i.artistUrl=/^https?:\/\//i.test(u)?u:'';
+    i.characterIds=readPicker(d);dirty();drawAll();
+  }});
+}
+
+// ---- ทำหลายรูปพร้อมกัน ----
+function drawBulk(){
+  const b=$('#bulk');if(!b)return;
+  b.classList.toggle('on',S.tab==='images'&&S.sel.size>0);
+  b.innerHTML=`<div class="in"><b>เลือก ${S.sel.size} รูป</b>
+  <button class="btn sm" data-b="show">แสดง</button><button class="btn ghost sm" data-b="hide">ซ่อน</button>
+  <button class="btn ghost sm" data-b="cat">หมวด</button><button class="btn ghost sm" data-b="tags">แท็ก</button>
+  <button class="btn ghost sm" data-b="artist">ศิลปิน</button><button class="btn ghost sm" data-b="chars">ตัวละคร</button>
+  <button class="btn ghost sm" data-b="rewm">ทำลายน้ำใหม่</button><button class="btn danger sm" data-b="del">ลบ</button>
+  <span class="sp"></span><button class="btn ghost sm" data-b="clear">ยกเลิกการเลือก</button></div>`;
+  b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>bulk(x.dataset.b));
+}
+const selImgs=()=>S.data.images.filter(i=>S.sel.has(i.id));
+const modeRadios=(withReplace)=>`<div class="radios"><label><input type="radio" name="mode" value="add" checked> เพิ่ม</label><label><input type="radio" name="mode" value="remove"> เอาออก</label>${withReplace?'<label><input type="radio" name="mode" value="set"> แทนที่ทั้งหมด</label>':''}</div>`;
+function bulk(k){
+  const L=selImgs(),n=L.length;if(!n)return;
+  if(k==='clear'){S.sel.clear();return drawAll()}
+  if(k==='show'||k==='hide'){L.forEach(i=>i.visible=k==='show');dirty();return drawAll()}
+  if(k==='cat')return openDlg({title:`ตั้งหมวด ${n} รูป`,body:`<div class="radios"><label><input type="radio" name="cat" value="normal" checked> ปกติ</label><label><input type="radio" name="cat" value="nsfw"> NSFW 18+</label></div>`,
+    onOk:d=>{const v=d.querySelector('[name=cat]:checked').value;L.forEach(i=>i.cat=v);dirty();drawAll()}});
+  if(k==='tags')return openDlg({title:`แท็กแนวชุด · ${n} รูป`,body:`${modeRadios(true)}<label class="f" style="margin-top:10px">แท็ก (คั่นด้วยจุลภาค)<input type="text" name="tags">${tagChips()}</label>`,
+    onOk:d=>{const t=parseTags($('[name=tags]',d).value),m=d.querySelector('[name=mode]:checked').value;
+      if(!t.length&&m!=='set')return toast('ยังไม่ได้ใส่แท็ก')||false;
+      L.forEach(i=>{i.tags=m==='add'?[...new Set([...i.tags,...t])]:m==='remove'?i.tags.filter(x=>!t.includes(x)):t});dirty();drawAll()}});
+  if(k==='artist')return openDlg({title:`ศิลปิน · ${n} รูป`,body:`<div class="grid2"><label class="f">ชื่อศิลปิน<input type="text" name="artist"></label><label class="f">ลิงก์ศิลปิน (เว้นว่าง = ไม่เปลี่ยน)<input type="url" name="aurl"></label></div><p class="muted" style="margin-top:8px">ชื่อศิลปินจะใช้ในลายน้ำ หลังเปลี่ยนให้กด "ทำลายน้ำใหม่"</p>`,
+    onOk:d=>{const a=$('[name=artist]',d).value.trim(),u=$('[name=aurl]',d).value.trim();
+      if(!a)return toast('ใส่ชื่อศิลปินก่อน')||false;
+      L.forEach(i=>{i.artist=a;if(/^https?:\/\//i.test(u))i.artistUrl=u});dirty();drawAll()}});
+  if(k==='chars')return openDlg({title:`ตัวละคร · ${n} รูป`,body:`${modeRadios(true)}<label class="f" style="margin-top:10px">เลือกตัวละคร${pickerHtml([])}</label>`,
+    onOk:d=>{const ids=readPicker(d),m=d.querySelector('[name=mode]:checked').value;
+      if(!ids.length&&m!=='set')return toast('ยังไม่ได้เลือกตัวละคร')||false;
+      L.forEach(i=>{i.characterIds=m==='add'?[...new Set([...i.characterIds,...ids])]:m==='remove'?i.characterIds.filter(x=>!ids.includes(x)):ids});dirty();drawAll()}});
+  if(k==='rewm')return openDlg({title:'ทำลายน้ำใหม่',body:`<p>สร้างภาพที่มีลายน้ำใหม่ให้ ${n} รูป จากต้นฉบับย่อที่เก็บไว้ (ใช้ชื่อศิลปินและการตั้งค่าลายน้ำปัจจุบัน)</p>`,ok:'เริ่ม',onOk:async()=>{setTimeout(()=>rewmMany(L),50)}});
+  if(k==='del')return delImages(L.map(i=>i.id));
+}
+function delImages(ids){
+  openDlg({title:'ลบรูป',danger:true,ok:'ลบถาวร',body:`<p>ลบ ${ids.length} รูปออกจากเว็บและที่เก็บถาวร (ไฟล์ต้นฉบับในไดรฟ์ของคุณไม่ถูกแตะต้อง)</p>`,
+  onOk:async()=>{
+    const box=progressBox('กำลังลบ');let n=0;
+    for(const id of ids){try{await API.del(id)}catch{}S.data.images=S.data.images.filter(i=>i.id!==id);S.sel.delete(id);box.set(++n/ids.length,`${n}/${ids.length}`)}
+    box.close();dirty();await save();drawAll();
+  }});
+}
+
+// ================= แท็บ: เพิ่มรูป =================
+function tabUpload(){
+  const hasDrive=!!S.data.settings.driveClientId;
+  $('#main').innerHTML=`<div class="panel"><h3>1) ตั้งค่าของล็อตนี้ (ใช้กับทุกรูปที่เพิ่มคราวนี้ แก้ทีหลังได้)</h3>
+  <div class="grid2"><div class="radios"><label><input type="radio" name="ucat" value="normal" checked> ปกติ</label><label><input type="radio" name="ucat" value="nsfw"> NSFW 18+</label>
+  <label><input type="checkbox" id="uvis"> แสดงบนเว็บทันที</label></div>
+  <label class="f">ศิลปิน (ใช้ในลายน้ำ)<input type="text" id="uart"></label>
+  <label class="f">ลิงก์ศิลปิน<input type="url" id="uurl" placeholder="https://"></label>
+  <label class="f">แท็กแนวชุด<input type="text" name="tags" id="utags">${tagChips()}</label></div>
+  <label class="f" style="margin-top:10px">ตัวละคร${pickerHtml([])}</label>
+  <p class="muted" style="margin-top:8px">ถ้าอัปโหลดแล้วยังไม่ได้ใส่ศิลปิน ไม่เป็นไร กลับมาแก้ภายหลังแล้วกด "ทำลายน้ำใหม่" ได้</p></div>
+  <div class="panel"><h3>2) เลือกไฟล์</h3><div class="row"><div class="drop grow" id="drop">ลากรูปมาวางที่นี่ หรือกดเพื่อเลือกจากเครื่อง (เลือกหลายรูปได้)<input type="file" id="files" accept="image/*" multiple hidden></div>
+  ${hasDrive?'<button class="btn ghost" id="drv">นำเข้าจาก Google Drive</button>':'<span class="muted">อยากนำเข้าจาก Google Drive? ใส่ Client ID ที่แท็บ "ตั้งค่า"</span>'}</div>
+  <div class="prog"><i id="upg"></i></div><div class="q" id="uq"></div></div>`;
+  wirePickers($('#main'));
+  const drop=$('#drop'),fi=$('#files');
+  drop.onclick=()=>fi.click();
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');startUpload([...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')).map(f=>({name:f.name,src:`local:${f.name}:${f.size}`,get:async()=>f})))};
+  fi.onchange=()=>{startUpload([...fi.files].map(f=>({name:f.name,src:`local:${f.name}:${f.size}`,get:async()=>f})));fi.value=''};
+  if(hasDrive)$('#drv').onclick=driveFlow;
+}
+function batchMeta(){
+  const m=$('#main');
+  return{cat:m.querySelector('[name=ucat]:checked').value,visible:$('#uvis').checked,artist:$('#uart').value.trim(),
+    artistUrl:/^https?:\/\//i.test($('#uurl').value.trim())?$('#uurl').value.trim():'',tags:parseTags($('#utags').value),characterIds:readPicker(m)};
+}
+async function startUpload(items){
+  if(S.running)return toast('กำลังอัปโหลดอยู่ รอให้เสร็จก่อน');
+  if(!items.length)return;
+  const meta=batchMeta(),have=new Set(S.data.images.map(i=>i.src)),log=$('#uq');
+  S.running=true;let done=0,ok=0;
+  const line=(name,cls,t)=>{const d=document.createElement('div');d.innerHTML=`<span>${esc(name)}</span><span class="s ${cls}">${t}</span>`;log.prepend(d);return d.lastChild};
+  for(const it of items){
+    if(have.has(it.src)){line(it.name,'sk','ข้าม (เคยเพิ่มแล้ว)');$('#upg').style.width=(++done/items.length*100)+'%';continue}
+    const st=line(it.name,'','กำลังทำ…');
+    try{
+      const blob=await it.get(),bm=await loadBitmap(blob),id=rid(),v=await makeVariants(bm,meta.artist,true);
+      if(bm.close)bm.close();
+      await API.put(`private/${id}.jpg`,v.priv);await API.put(`pub/${id}.webp`,v.pub);await API.put(`thumb/${id}.webp`,v.th);
+      S.data.images.unshift({id,src:it.src,cat:meta.cat,title:'',tags:[...meta.tags],artist:meta.artist,artistUrl:meta.artistUrl,characterIds:[...meta.characterIds],
+        visible:meta.visible,w:v.w,h:v.h,v:1,wmArtist:meta.artist,wmSig:wmSig(S.data.settings),createdAt:Date.now()});
+      have.add(it.src);ok++;st.className='s ok';st.textContent='สำเร็จ';
+      if(ok%5===0){await API.save(S.data)}
+    }catch(e){st.className='s er';st.textContent='ล้มเหลว: '+e.message}
+    $('#upg').style.width=(++done/items.length*100)+'%';
+  }
+  S.running=false;
+  try{await API.save(S.data);dirty(false)}catch(e){dirty();toast(e.message)}
+  toast(`เสร็จ: เพิ่มสำเร็จ ${ok} จาก ${items.length} รูป`);
+  $('#tabs').querySelector('[data-tab=images]').textContent=`รูปภาพ (${S.data.images.length})`;
+}
+
+// ---- นำเข้าจาก Google Drive (ต้องใส่ OAuth Client ID ในตั้งค่า) ----
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('โหลดสคริปต์ไม่ได้'));document.head.appendChild(s)});
+async function driveToken(){
+  if(!window.google?.accounts?.oauth2)await loadScript('https://accounts.google.com/gsi/client');
+  return new Promise((res,rej)=>{
+    google.accounts.oauth2.initTokenClient({client_id:S.data.settings.driveClientId,scope:'https://www.googleapis.com/auth/drive.readonly',
+      callback:r=>r.access_token?res(r.access_token):rej(new Error(r.error||'ไม่ได้รับอนุญาต')),error_callback:e=>rej(new Error(e.type||'ยกเลิก'))}).requestAccessToken();
+  });
+}
+async function driveList(token,folderId,recursive){
+  const out=[],stack=[folderId];
+  while(stack.length){
+    const f=stack.pop();let page='';
+    do{
+      const q=encodeURIComponent(`'${f}' in parents and trashed=false`);
+      const r=await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=nextPageToken,files(id,name,mimeType)&pageSize=200&supportsAllDrives=true&includeItemsFromAllDrives=true${page?'&pageToken='+page:''}`,{headers:{Authorization:'Bearer '+token}});
+      const j=await r.json();if(j.error)throw new Error(j.error.message);
+      for(const x of j.files){if(x.mimeType==='application/vnd.google-apps.folder'){if(recursive)stack.push(x.id)}else if(x.mimeType.startsWith('image/'))out.push(x)}
+      page=j.nextPageToken||'';
+    }while(page);
+  }
+  return out;
+}
+function driveFlow(){
+  openDlg({title:'นำเข้าจาก Google Drive',ok:'ดึงรายการรูป',body:`<label class="f">ลิงก์หรือ ID ของโฟลเดอร์<input type="text" id="dfold" placeholder="https://drive.google.com/drive/folders/…"></label>
+  <label style="display:block;margin-top:10px"><input type="checkbox" id="drec" checked> รวมรูปในโฟลเดอร์ย่อยด้วย</label>
+  <p class="muted" style="margin-top:8px">ระบบจะขอสิทธิ์อ่านไดรฟ์ (อ่านอย่างเดียว) รูปจะถูกดึงมาย่อและติดลายน้ำในเบราว์เซอร์ของคุณ แล้วอัปโหลดเก็บไว้ที่เว็บ ต้นฉบับในไดรฟ์ไม่ถูกแก้ไข</p>`,
+  onOk:async d=>{
+    const raw=$('#dfold',d).value.trim(),m=raw.match(/folders\/([\w-]+)/)||raw.match(/[?&]id=([\w-]+)/)||raw.match(/^([\w-]{10,})$/);
+    if(!m)return toast('ลิงก์โฟลเดอร์ไม่ถูกต้อง')||false;
+    const rec=$('#drec',d).checked;
+    d.close();
+    try{
+      const token=await driveToken(),files=await driveList(token,m[1],rec);
+      if(!files.length)return toast('ไม่พบรูปในโฟลเดอร์นี้');
+      if(!confirm(`พบ ${files.length} รูป เริ่มนำเข้าเลยไหม? (รูปที่เคยนำเข้าแล้วจะถูกข้าม)`))return;
+      startUpload(files.map(f=>({name:f.name,src:'drive:'+f.id,get:async()=>{
+        const r=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media&supportsAllDrives=true`,{headers:{Authorization:'Bearer '+token}});
+        if(!r.ok)throw new Error('ดาวน์โหลดไม่ได้ ('+r.status+')');return r.blob()}})));
+    }catch(e){toast('Drive: '+e.message)}
+    return false;
+  }});
+}
+
+// ================= แท็บ: ตัวละคร =================
+function tabChars(){
+  const cs=S.data.characters;
+  const cnt=id=>S.data.images.filter(i=>i.characterIds.includes(id)).length;
+  $('#main').innerHTML=`<div class="panel"><h3>เพิ่มตัวละคร</h3><textarea id="newc" placeholder="พิมพ์ชื่อตัวละคร 1 ชื่อต่อบรรทัด (เพิ่มทีละหลายตัวได้ เช่น 100 ตัวพร้อมกัน)"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn" id="addc">เพิ่ม</button><span class="muted">ชื่อซ้ำจะถูกข้าม</span></div></div>
+  <div class="panel"><div class="row" style="margin-bottom:8px"><h3 style="margin:0">ตัวละครทั้งหมด (${cs.length})</h3><span class="sp"></span><button class="btn ghost sm" id="sortc">เรียงตามชื่อ ก-ฮ</button></div>
+  <div style="overflow:auto"><table><thead><tr><th>ชื่อ</th><th>หมายเหตุ</th><th>รูปปก</th><th>งาน</th><th>แสดง</th><th></th></tr></thead><tbody>
+  ${cs.map((c,k)=>{const mine=S.data.images.filter(i=>i.characterIds.includes(c.id)&&i.cat==='normal');
+    return `<tr data-id="${esc(c.id)}"><td><input type="text" data-f="name" value="${esc(c.name)}"></td><td><input type="text" data-f="note" value="${esc(c.note)}"></td>
+    <td><select data-f="coverId"><option value="">อัตโนมัติ</option>${mine.map(i=>`<option value="${esc(i.id)}"${c.coverId===i.id?' selected':''}>${esc(i.tags.join(',')||i.id)}</option>`).join('')}</select></td>
+    <td>${cnt(c.id)}</td><td><input type="checkbox" data-f="visible" ${c.visible!==false?'checked':''}></td>
+    <td style="white-space:nowrap"><button class="btn ghost sm" data-mv="-1" ${k?'':'disabled'}>↑</button> <button class="btn ghost sm" data-mv="1" ${k<cs.length-1?'':'disabled'}>↓</button> <button class="btn danger sm" data-del>ลบ</button></td></tr>`}).join('')||'<tr><td colspan="6" class="muted">ยังไม่มีตัวละคร</td></tr>'}
+  </tbody></table></div></div>`;
+  $('#addc').onclick=()=>{
+    const names=$('#newc').value.split('\n').map(s=>s.trim()).filter(Boolean),have=new Set(cs.map(c=>norm(c.name)));let n=0;
+    names.forEach(nm=>{if(!have.has(norm(nm))){cs.push({id:rid(),name:nm,note:'',coverId:'',visible:true});have.add(norm(nm));n++}});
+    if(n){dirty();toast(`เพิ่ม ${n} ตัว`);drawAll()}else toast('ไม่มีชื่อใหม่ให้เพิ่ม');
+  };
+  $('#sortc').onclick=()=>{cs.sort((a,b)=>a.name.localeCompare(b.name,'th'));dirty();drawAll()};
+  $('#main').querySelectorAll('tr[data-id]').forEach(tr=>{
+    const c=cs.find(x=>x.id===tr.dataset.id);
+    tr.querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const f=el.dataset.f;c[f]=el.type==='checkbox'?el.checked:el.value.trim();if(f==='name'&&!c.name)c.name='ไม่มีชื่อ';dirty()});
+    tr.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const k=cs.indexOf(c),j=k+(+b.dataset.mv);[cs[k],cs[j]]=[cs[j],cs[k]];dirty();drawAll()});
+    $('[data-del]',tr).onclick=()=>openDlg({title:'ลบตัวละคร',danger:true,ok:'ลบ',body:`<p>ลบ "${esc(c.name)}" ? รูปที่ผูกกับตัวละครนี้จะไม่ถูกลบ แต่จะไม่ผูกกับตัวละครนี้อีก</p>`,
+      onOk:()=>{S.data.characters=cs.filter(x=>x!==c);S.data.images.forEach(i=>i.characterIds=i.characterIds.filter(x=>x!==c.id));dirty();drawAll()}});
+  });
+}
+
+// ================= แท็บ: ตั้งค่า =================
+function tabSettings(){
+  const s=S.data.settings;
+  $('#main').innerHTML=`<div class="panel"><h3>ข้อมูลเว็บ</h3><div class="grid2">
+  <label class="f">ชื่อเว็บ<input type="text" id="sname" value="${esc(s.siteName)}"></label><label class="f">คำโปรย (หน้าแรก)<input type="text" id="stag" value="${esc(s.tagline)}"></label></div>
+  <label class="f" style="margin-top:10px">แนะนำตัว (หน้าเกี่ยวกับ)<textarea id="sabout">${esc(s.about)}</textarea></label>
+  <label class="f" style="margin-top:10px">ช่องทางติดต่อ (1 บรรทัดต่อ 1 ลิงก์ รูปแบบ ชื่อ|https://ลิงก์)<textarea id="slinks">${esc((s.links||[]).map(l=>l.label+'|'+l.url).join('\n'))}</textarea></label></div>
+  <div class="panel"><h3>ลายน้ำ</h3><div class="grid2"><div>
+  <label class="f">ข้อความ — ใช้ {artist} แทนชื่อศิลปิน และ {site} แทนชื่อเว็บ<input type="text" id="wt" value="${esc(s.wmTemplate)}"></label>
+  <label class="f" style="margin-top:10px">ความเข้ม <b id="wov"></b><input type="range" id="wo" min="0.08" max="0.6" step="0.01" value="${s.wmOpacity}"></label>
+  <label class="f" style="margin-top:10px">ขนาดตัวอักษร <b id="wsv"></b><input type="range" id="ws" min="0.018" max="0.07" step="0.002" value="${s.wmSize}"></label>
+  <label style="display:block;margin-top:10px"><input type="checkbox" id="wc" ${s.wmCorner?'checked':''}> ตราชัดที่มุมขวาล่างด้วย</label></div>
+  <div><canvas class="pv" id="wpv" width="460" height="345"></canvas><p class="muted">ตัวอย่าง (ภาพสมมติ)</p></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="wre"></button><span class="muted">หลังเปลี่ยนค่า กดบันทึกก่อน แล้วค่อยทำลายน้ำใหม่ให้รูปที่มีอยู่</span></div></div>
+  <div class="panel"><h3>นำเข้าจาก Google Drive (ไม่บังคับ)</h3><label class="f">Google OAuth Client ID<input type="text" id="sdrv" value="${esc(s.driveClientId)}" placeholder="xxxx.apps.googleusercontent.com"></label>
+  <p class="muted" style="margin-top:6px">วิธีสร้างอยู่ในไฟล์ README.md ถ้าเว้นว่าง จะอัปโหลดรูปจากเครื่องได้อย่างเดียว</p></div>
+  <button class="btn" id="ssave">นำค่าไปใช้ (แล้วกดบันทึกด้านบน)</button>`;
+  const pv=()=>{
+    const c=$('#wpv'),x=c.getContext('2d'),g=x.createLinearGradient(0,0,460,345);g.addColorStop(0,'#f4b183');g.addColorStop(.5,'#8e5aa8');g.addColorStop(1,'#1f3b6e');
+    x.fillStyle=g;x.fillRect(0,0,460,345);x.fillStyle='#fde7d0';x.beginPath();x.arc(230,150,70,0,7);x.fill();x.fillStyle='#2a1a3a';x.fillRect(150,215,160,130);
+    const o={text:wmTextWith($('#wt').value,'ชื่อศิลปิน',$('#sname').value),opacity:+$('#wo').value,size:+$('#ws').value,corner:$('#wc').checked};
+    drawWm(x,460,345,o);$('#wov').textContent=Math.round(o.opacity*100)+'%';$('#wsv').textContent=(o.size*100).toFixed(1)+'%';
+  };
+  ['wt','wo','ws','wc','sname'].forEach(id=>$('#'+id).oninput=pv);pv();
+  const apply=()=>{
+    s.siteName=$('#sname').value.trim()||'Haruo';s.tagline=$('#stag').value.trim();s.about=$('#sabout').value;
+    s.links=$('#slinks').value.split('\n').map(l=>{const [a,...b]=l.split('|');return{label:(a||'').trim(),url:b.join('|').trim()}}).filter(l=>l.label&&/^https?:\/\//i.test(l.url));
+    s.wmTemplate=$('#wt').value.trim()||'© {artist} · {site}';s.wmOpacity=+$('#wo').value;s.wmSize=+$('#ws').value;s.wmCorner=$('#wc').checked;
+    s.driveClientId=$('#sdrv').value.trim();dirty();
+  };
+  const sc=()=>{const n=S.data.images.filter(isStale).length;$('#wre').textContent=`ทำลายน้ำใหม่ให้รูปที่ยังเป็นลายน้ำเก่า (${n})`;$('#wre').disabled=!n};
+  sc();$('#ssave').onclick=()=>{apply();toast('นำค่าไปใช้แล้ว อย่าลืมกดบันทึก');sc()};
+  $('#wre').onclick=()=>{apply();rewmMany(S.data.images.filter(isStale))};
+}
+function wmTextWith(t,artist,site){return t.replace('{artist}',artist||'').replace('{site}',site||'').replace(/©\s*[·|]\s*/,'© ').replace(/\s*[·|]\s*$/,'').replace(/\s{2,}/g,' ').trim()}
+
+// ================= เริ่มต้น =================
+(async()=>{
+  if(location.search.includes('demo')||location.protocol==='file:'){API=demo;DEMO=true;return boot()}
+  if(localStorage.getItem('haruo_tok'))return boot();
+  renderLogin();
+})();
+</script>
+</body>
+</html>

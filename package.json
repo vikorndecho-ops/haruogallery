@@ -1,0 +1,9 @@
+{
+  "name": "haruo-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler pages deploy public --project-name haruo-gallery",
+    "test": "node test/api.test.js"
+  }
+}

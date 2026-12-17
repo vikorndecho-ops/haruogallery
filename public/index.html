@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haruo</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--surface:#141414;--surface2:#1c1c1c;--line:#2a2a2a;--text:#f4f4f4;--muted:#9b9b9b;--accent:#ff7a1a;--accent2:#ffa05c;--r:12px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 "Noto Sans Thai",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.brand,.tab,.btn{font-family:Prompt,"Noto Sans Thai",sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.brand{font-size:21px;font-weight:600;letter-spacing:1px;text-transform:uppercase}.brand b{color:var(--accent)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{padding:6px 14px;border-radius:99px;color:var(--muted);font-size:15px}
+nav a.on,nav a:hover{background:var(--surface2);color:var(--text)}
+nav a.on{color:var(--accent)}
+main{max-width:1240px;margin:auto;padding:20px 16px 80px}
+.hero{padding:36px 0 18px}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.12;font-weight:600}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);margin-top:10px;max-width:560px}
+.sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 4px}.sec h2{font-size:22px}.sec span{color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+input[type=search],select{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:99px;font:inherit}
+input[type=search]{flex:1;min-width:200px}
+select{max-width:100%}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.chip{border:1px solid var(--line);background:none;color:var(--muted);padding:4px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--accent2);color:var(--text)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1a0c00;font-weight:500}
+.tabs{display:flex;gap:8px;margin:6px 0 4px;flex-wrap:wrap}
+.tab{padding:8px 20px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font-size:15px}
+.tab small{opacity:.7;margin-left:6px}
+.tab.on{background:var(--surface2);color:var(--text);border-color:var(--accent)}
+.tag18{background:#c0392b;color:#fff;font-size:11px;padding:1px 7px;border-radius:6px;margin-left:6px;font-family:Prompt}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.card{background:var(--surface);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s;display:block}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,122,26,.18)}
+.card .ph,.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--surface2)}
+.card .ph,.chead .ph,.ph{display:grid;place-items:center;font:600 44px Prompt;color:rgba(255,255,255,.85);background:linear-gradient(150deg,hsl(var(--h) 65% 42%),hsl(calc(var(--h) + 40) 60% 18%))}
+.card .cap{padding:8px 12px 10px;display:flex;flex-direction:column;line-height:1.35}
+.card .cap b{font-size:15px;font-weight:500}.card .cap span{font-size:12.5px;color:var(--muted)}
+.masonry{columns:2;column-gap:14px}
+@media(min-width:700px){.masonry{columns:3}}@media(min-width:1050px){.masonry{columns:4}}
+.item{break-inside:avoid;margin-bottom:14px;background:var(--surface);border-radius:var(--r);overflow:hidden}
+.item .imgwrap{position:relative;overflow:hidden;cursor:zoom-in;background:var(--surface2)}
+.item img{width:100%;height:100%;display:block;object-fit:cover}
+.item.blur .imgwrap img{filter:blur(26px) saturate(.8);transform:scale(1.15)}
+.item.blur .imgwrap{cursor:pointer}
+.item.blur .imgwrap::after{content:"18+ แตะเพื่อดู";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 15px Prompt;text-shadow:0 1px 8px #000}
+.item .meta{padding:8px 12px 12px;line-height:1.4}
+.item .t{font-size:14px;font-weight:500}.item .a{font-size:13px;color:var(--muted)}
+.item .a a{color:var(--accent2)}.item .a a:hover{text-decoration:underline}
+.fade{animation:in .35s both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.card{transition:none}html{scroll-behavior:auto}}
+.empty{color:var(--muted);padding:44px 0;text-align:center}
+.btn{display:inline-block;background:var(--accent);color:#1a0c00;font-weight:600;padding:10px 22px;border-radius:99px;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.back{display:inline-block;color:var(--muted);margin:6px 0 10px;font-size:14px}.back:hover{color:var(--accent)}
+.chead{display:flex;gap:16px;align-items:center;margin:8px 0 14px}
+.chead .av{width:84px;height:112px;border-radius:12px;overflow:hidden;flex:none}
+.chead .av img,.chead .av .ph{width:100%;height:100%;object-fit:cover;font-size:34px}
+.chead h1{font-size:clamp(24px,4vw,36px);line-height:1.2}.chead p{color:var(--muted)}
+label.sw{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:14px;cursor:pointer;margin-left:auto}
+.sentinel{height:60px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;max-width:420px;text-align:center}
+.box h2{margin-bottom:8px}.box p{color:var(--muted);margin-bottom:18px}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lb{flex-direction:column;gap:10px;align-content:center}
+.lb.open{display:flex;justify-content:center;align-items:center}
+.lb img{max-width:min(94vw,1100px);max-height:74vh;border-radius:10px;display:block;user-select:none;-webkit-user-drag:none}
+.lb .info{text-align:center;max-width:94vw;line-height:1.45}
+.lb .info .s{color:var(--muted);font-size:14px}.lb .info a{color:var(--accent2)}
+.lb .nav{display:flex;gap:10px}
+.notice{background:var(--surface);border:1px dashed var(--accent);border-radius:var(--r);padding:10px 16px;color:var(--accent2);font-size:14px;margin-bottom:14px}
+.about{max-width:640px;white-space:pre-wrap;color:#d6d6d6}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#/" id="brand">Haruo</a>
+  <nav>
+    <a href="#/" data-r="home">ตัวละคร</a>
+    <a href="#/all" data-r="all">Commission ทั้งหมด</a>
+    <a href="#/about" data-r="about">เกี่ยวกับ</a>
+  </nav>
+</div></header>
+<main id="app"><p class="empty">กำลังโหลด…</p></main>
+<footer id="foot"></footer>
+
+<div class="modal" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="box">
+  <h2 id="gt">เนื้อหาสำหรับผู้ใหญ่ 18+</h2>
+  <p>หมวดนี้มีภาพที่เหมาะสำหรับผู้มีอายุ 18 ปีขึ้นไปเท่านั้น คุณยืนยันว่าอายุถึงเกณฑ์ใช่ไหม</p>
+  <div class="row"><button class="btn" id="gyes">ฉันอายุ 18 ปีขึ้นไป</button><button class="btn ghost" id="gno">ย้อนกลับ</button></div>
+</div></div>
+<div class="modal lb" id="lb" role="dialog" aria-modal="true" aria-label="ดูภาพ"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const norm=s=>String(s||'').toLowerCase();
+const hue=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+
+let DATA=null,DEMO=false,BY={},CH={};
+
+// ---------- ข้อมูลตัวอย่าง (ใช้เมื่อยังไม่ได้ต่อเซิร์ฟเวอร์) ----------
+function demoData(){
+  const st=["เมด","ชุดนอน","ชุดว่ายน้ำ","ชุดนักเรียน","กิโมโน","แฟนตาซี","ไซเบอร์พังก์","ทางการ","ฮู้ด","คอสเพลย์"];
+  const ar=[["Artist A","https://example.com/a"],["Artist B","https://example.com/b"],["Artist C",""]];
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const characters=Array.from({length:24},(_,i)=>({id:'c'+(i+1),name:'ตัวละคร '+String(i+1).padStart(2,'0'),note:i%3?'':'คำอธิบายตัวละครตัวอย่าง'}));
+  const images=Array.from({length:96},(_,i)=>{
+    const a=ar[Math.floor(r()*ar.length)],n=1+Math.floor(r()*2);
+    const ratio=[[600,800],[700,700],[640,800],[600,900]][i%4];
+    const c=[characters[Math.floor(r()*characters.length)].id];
+    if(i%9===0)c.push(characters[Math.floor(r()*characters.length)].id);
+    return{id:'d'+i,cat:i%5===4?'nsfw':'normal',title:'',tags:[...new Set(Array.from({length:n},()=>st[Math.floor(r()*st.length)]))],
+      artist:a[0],artistUrl:a[1],characterIds:[...new Set(c)],w:ratio[0],h:ratio[1],v:1,demo:true,hue:(i*47)%360};
+  });
+  return{settings:{siteName:'Haruo',tagline:'รวมตัวละครและภาพ commission (ข้อมูลตัวอย่าง)',about:'หน้านี้ใส่แนะนำตัวและช่องทางติดต่อ — แก้ได้ในหลังบ้าน',links:[{label:'Twitter/X',url:'https://example.com'}]},characters,images};
+}
+function demoSvg(i,big){
+  const t=big?'':'';
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${i.w} ${i.h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${i.hue} 70% 50%)"/><stop offset="1" stop-color="hsl(${(i.hue+50)%360} 60% 20%)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" fill="#fff" fill-opacity=".8" font-family="sans-serif" font-size="${i.w/6}" text-anchor="middle" dominant-baseline="middle">${i.id.slice(1)}</text><text x="50%" y="88%" fill="#fff" fill-opacity=".3" font-family="sans-serif" font-size="${i.w/16}" text-anchor="middle" transform="rotate(-14 ${i.w/2} ${i.h*.88})">© ${i.artist} · Haruo</text></svg>`);
+}
+const thumb=i=>i.demo?demoSvg(i):`/img/thumb/${i.id}.webp?v=${i.v||1}`;
+const full=i=>i.demo?demoSvg(i,true):`/img/pub/${i.id}.webp?v=${i.v||1}`;
+
+async function load(){
+  try{
+    const r=await fetch('/api/catalog',{cache:'no-cache'});
+    if(!r.ok)throw 0;
+    DATA=await r.json();
+  }catch(e){DATA=demoData();DEMO=true}
+  BY={};CH={};
+  DATA.characters.forEach(c=>{CH[c.id]=c;BY[c.id]={normal:[],nsfw:[]}});
+  DATA.images.forEach(i=>i.characterIds.forEach(id=>BY[id]&&BY[id][i.cat].push(i)));
+  const s=DATA.settings;
+  document.title=s.siteName;
+  $('#brand').innerHTML=esc(s.siteName);
+  $('#foot').textContent='© '+s.siteName+' · ภาพทั้งหมดเป็นลิขสิทธิ์ของศิลปินผู้วาด';
+}
+
+// ---------- สถานะหน้า ----------
+const adult=()=>sessionStorage.getItem('adult')==='1';
+let V,HQ='';
+const resetV=(extra={})=>V={cat:'normal',tag:'',q:'',artist:'',char:'',shown:24,unblur:false,revealed:new Set(),list:[],...extra};
+resetV();
+const notice=()=>DEMO?'<div class="notice">โหมดตัวอย่าง: ยังไม่ได้เชื่อมเซิร์ฟเวอร์ ข้อมูลและภาพที่เห็นเป็นของจำลอง</div>':'';
+
+// ---------- หน้าแรก: ตัวละคร ----------
+function coverOf(c){
+  const pool=BY[c.id].normal;
+  return pool.find(i=>i.id===c.coverId)||pool[0]||null;
+}
+function charCard(c){
+  const cv=coverOf(c),n=BY[c.id].normal.length,m=BY[c.id].nsfw.length;
+  return `<a class="card fade" href="#/c/${esc(c.id)}">${cv?`<img loading="lazy" src="${esc(thumb(cv))}" alt="${esc(c.name)}">`:`<div class="ph" style="--h:${hue(c.id)}">${esc([...c.name][0]||'?')}</div>`}
+  <div class="cap"><b>${esc(c.name)}</b><span>${n} งาน${m?` · 18+ ${m}`:''}</span></div></a>`;
+}
+function home(){
+  const s=DATA.settings;
+  $('#app').innerHTML=`${notice()}<section class="hero"><h1>ยินดีต้อนรับสู่<br><span>${esc(s.siteName)}</span></h1><p>${esc(s.tagline)}</p></section>
+  <div class="sec"><h2>ตัวละคร</h2><span>${DATA.characters.length} ตัว · เลือกตัวละครเพื่อดูภาพ commission</span></div>
+  <div class="tools"><input type="search" id="cq" placeholder="ค้นหาตัวละคร…" value="${esc(HQ)}" aria-label="ค้นหาตัวละคร"></div>
+  <div class="chars" id="cg"></div>`;
+  const draw=()=>{
+    const l=DATA.characters.filter(c=>norm(c.name).includes(norm(HQ)));
+    $('#cg').innerHTML=l.map(charCard).join('')||'<p class="empty">ไม่พบตัวละคร</p>';
+  };
+  $('#cq').oninput=e=>{HQ=e.target.value;draw()};draw();
+}
+
+// ---------- แกลเลอรี (ใช้ร่วมกันทั้งหน้าตัวละครและหน้ารวม) ----------
+function galleryShell(allowChar){
+  return `<div class="tabs" role="tablist"><button class="tab" data-cat="normal" role="tab">ปกติ<small id="n-normal"></small></button>
+  <button class="tab" data-cat="nsfw" role="tab">NSFW<span class="tag18">18+</span><small id="n-nsfw"></small></button>
+  <label class="sw"><input type="checkbox" id="unb"> ไม่เบลอภาพ 18+</label></div>
+  <div class="tools"><input type="search" id="q" placeholder="ค้นหาแนวชุด หรือชื่อศิลปิน…" aria-label="ค้นหา">
+  <select id="art" aria-label="ศิลปิน"></select>${allowChar?'<select id="chr" aria-label="ตัวละคร"></select>':''}</div>
+  <div class="chips" id="chips"></div><div id="list"></div><div class="sentinel" id="sent"></div>`;
+}
+let io=null;
+function wireGallery(allowChar){
+  $('#unb').checked=V.unblur;
+  $('#unb').onchange=e=>{
+    if(e.target.checked&&!adult()){e.target.checked=false;askAdult(()=>{V.unblur=true;wireGallery(allowChar)});return}
+    V.unblur=e.target.checked;draw();
+  };
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+    const c=t.dataset.cat;
+    if(c==='nsfw'&&!adult()){askAdult(()=>setCat('nsfw'));return}
+    setCat(c);
+  });
+  $('#q').value=V.q;
+  $('#q').oninput=e=>{V.q=e.target.value;V.shown=24;draw()};
+  $('#art').onchange=e=>{V.artist=e.target.value;V.shown=24;draw()};
+  if(allowChar)$('#chr').onchange=e=>{V.char=e.target.value;V.shown=24;draw()};
+  draw();
+}
+function setCat(c){V.cat=c;V.tag='';V.artist='';V.shown=24;draw()}
+function draw(){
+  const src=V.src();
+  const cnt=k=>src.filter(i=>i.cat===k).length;
+  $('#n-normal').textContent=cnt('normal');$('#n-nsfw').textContent=cnt('nsfw');
+  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.cat===V.cat;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+  const base=src.filter(i=>i.cat===V.cat);
+  const tags=[...new Set(base.flatMap(i=>i.tags))].sort((a,b)=>a.localeCompare(b,'th'));
+  $('#chips').innerHTML=['<button class="chip'+(V.tag?'':' on')+'" data-t="">ทุกแนว</button>',...tags.map(t=>`<button class="chip${V.tag===t?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`)].join('');
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{V.tag=c.dataset.t;V.shown=24;draw()});
+  const artists=[...new Set(base.map(i=>i.artist).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th'));
+  $('#art').innerHTML='<option value="">ศิลปินทั้งหมด</option>'+artists.map(a=>`<option${V.artist===a?' selected':''}>${esc(a)}</option>`).join('');
+  const chr=$('#chr');
+  if(chr){
+    const ids=[...new Set(base.flatMap(i=>i.characterIds))].filter(id=>CH[id]);
+    chr.innerHTML='<option value="">ตัวละครทั้งหมด</option>'+ids.map(id=>`<option value="${esc(id)}"${V.char===id?' selected':''}>${esc(CH[id].name)}</option>`).join('');
+  }
+  const q=norm(V.q.trim());
+  const list=base.filter(i=>(!V.tag||i.tags.includes(V.tag))&&(!V.artist||i.artist===V.artist)&&(!V.char||i.characterIds.includes(V.char))&&
+    (!q||norm([i.title,i.artist,i.tags.join(' ')].join(' ')).includes(q)));
+  V.list=list;
+  const vis=list.slice(0,V.shown);
+  $('#list').innerHTML=list.length?`<div class="masonry">${vis.map(itemHtml).join('')}</div>`:'<p class="empty">ยังไม่มีภาพในหมวดนี้ หรือไม่พบภาพที่ตรงกับคำค้น</p>';
+  if(io)io.disconnect();
+  if(list.length>vis.length){
+    io=new IntersectionObserver(es=>{if(es[0].isIntersecting){V.shown+=24;draw()}},{rootMargin:'600px'});
+    io.observe($('#sent'));
+  }
+}
+function itemHtml(i){
+  const blur=i.cat==='nsfw'&&!V.unblur&&!V.revealed.has(i.id);
+  const names=i.characterIds.map(id=>CH[id]?.name).filter(Boolean);
+  const credit=i.artist?`เครดิต: ${safeUrl(i.artistUrl)?`<a href="${esc(i.artistUrl)}" target="_blank" rel="noopener noreferrer">${esc(i.artist)}</a>`:esc(i.artist)}`:'';
+  return `<div class="item fade${blur?' blur':''}" data-id="${esc(i.id)}"><div class="imgwrap" style="aspect-ratio:${i.w}/${i.h}"><img loading="lazy" src="${esc(thumb(i))}" alt="${esc(i.title||i.tags.join(' '))}"></div>
+  <div class="meta"><div class="t">${esc(i.title||i.tags.join(' · ')||'—')}</div>${i.title&&i.tags.length?`<div class="a">${esc(i.tags.join(' · '))}</div>`:''}
+  ${names.length&&!V.fixedChar?`<div class="a">${esc(names.join(', '))}</div>`:''}<div class="a">${credit}</div></div></div>`;
+}
+$('#app').addEventListener('click',e=>{
+  const w=e.target.closest('.item .imgwrap');
+  if(!w)return;
+  const id=w.parentElement.dataset.id,it=V.list.find(x=>x.id===id);
+  if(!it)return;
+  if(it.cat==='nsfw'&&!V.unblur&&!V.revealed.has(id)){V.revealed.add(id);w.parentElement.classList.remove('blur');return}
+  openLb(V.list.findIndex(x=>x.id===id));
+});
+
+function askAdult(then){
+  const g=$('#gate');g.classList.add('open');$('#gyes').focus();
+  $('#gyes').onclick=()=>{sessionStorage.setItem('adult','1');g.classList.remove('open');then()};
+  $('#gno').onclick=()=>g.classList.remove('open');
+}
+
+// ---------- หน้าตัวละคร ----------
+function charPage(id){
+  const c=CH[id];
+  if(!c){$('#app').innerHTML='<p class="empty">ไม่พบตัวละครนี้ <a class="btn ghost" href="#/">กลับหน้าแรก</a></p>';return}
+  const mine=[...BY[id].normal,...BY[id].nsfw].sort((a,b)=>0);
+  resetV({src:()=>mine,fixedChar:true});
+  const cv=coverOf(c);
+  $('#app').innerHTML=`${notice()}<a class="back" href="#/">← ตัวละครทั้งหมด</a>
+  <div class="chead"><div class="av">${cv?`<img src="${esc(thumb(cv))}" alt="">`:`<div class="ph" style="--h:${hue(c.id)}">${esc([...c.name][0]||'?')}</div>`}</div>
+  <div><h1>${esc(c.name)}</h1><p>${esc(c.note||'')}${c.note?' · ':''}${mine.length} งาน</p></div></div>${galleryShell(false)}`;
+  document.title=c.name+' · '+DATA.settings.siteName;
+  wireGallery(false);
+}
+function allPage(){
+  resetV({src:()=>DATA.images});
+  $('#app').innerHTML=`${notice()}<div class="sec" style="margin-top:6px"><h2>Commission ทั้งหมด</h2><span>ค้นหาข้ามทุกตัวละคร</span></div>${galleryShell(true)}`;
+  wireGallery(true);
+}
+function aboutPage(){
+  const s=DATA.settings;
+  $('#app').innerHTML=`${notice()}<div class="sec" style="margin-top:6px"><h2>เกี่ยวกับ</h2></div>
+  <p class="about">${esc(s.about||'ยังไม่มีข้อมูล')}</p>
+  <div class="links">${(s.links||[]).filter(l=>safeUrl(l.url)).map(l=>`<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}</div>`;
+}
+
+// ---------- Lightbox ----------
+let cur=-1;
+function openLb(i){cur=i;showLb();$('#lb').classList.add('open')}
+function closeLb(){$('#lb').classList.remove('open')}
+function showLb(){
+  const x=V.list[cur];if(!x)return closeLb();
+  const names=x.characterIds.map(id=>CH[id]).filter(Boolean);
+  $('#lb').innerHTML=`<img src="${esc(full(x))}" alt="${esc(x.title||x.tags.join(' '))}" draggable="false">
+  <div class="info"><div>${esc(x.title||x.tags.join(' · '))}</div>
+  <div class="s">${x.title&&x.tags.length?esc(x.tags.join(' · '))+' · ':''}${x.artist?'เครดิต: '+(safeUrl(x.artistUrl)?`<a href="${esc(x.artistUrl)}" target="_blank" rel="noopener noreferrer">${esc(x.artist)}</a>`:esc(x.artist)):''}</div>
+  ${names.length?`<div class="s">${names.map(c=>`<a href="#/c/${esc(c.id)}">${esc(c.name)}</a>`).join(' · ')}</div>`:''}</div>
+  <div class="nav"><button class="btn ghost" id="pv">← ก่อนหน้า</button><button class="btn ghost" id="cl">ปิด</button><button class="btn ghost" id="nx">ถัดไป →</button></div>`;
+  $('#pv').onclick=e=>{e.stopPropagation();step(-1)};$('#nx').onclick=e=>{e.stopPropagation();step(1)};$('#cl').onclick=closeLb;
+  $('#lb').querySelectorAll('.info a[href^="#"]').forEach(a=>a.addEventListener('click',closeLb));
+  const n=V.list[(cur+1)%V.list.length];if(n){const p=new Image();p.src=full(n)}
+}
+function step(d){
+  // ข้ามภาพ 18+ ที่ยังไม่ได้ปลดเบลอ
+  for(let k=1;k<=V.list.length;k++){
+    const j=(cur+d*k+V.list.length*k)%V.list.length,x=V.list[j];
+    if(x.cat!=='nsfw'||V.unblur||V.revealed.has(x.id)){cur=j;return showLb()}
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(!$('#lb').classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);
+});
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+let tx=0;
+$('#lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)step(dx<0?1:-1)});
+
+// ---------- router ----------
+function route(){
+  if(!DATA)return;
+  closeLb();
+  const h=location.hash.replace(/^#\/?/,''),[a,b]=h.split('/');
+  const r=a==='c'?'home':a||'home';
+  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.r===r));
+  document.title=DATA.settings.siteName;
+  if(a==='c')charPage(decodeURIComponent(b||''));else if(a==='all')allPage();else if(a==='about')aboutPage();else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+load().then(route);
+</script>
+</body>
+</html>
